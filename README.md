@@ -61,3 +61,7 @@ See [docs/PROCESS_TAPS.md](docs/PROCESS_TAPS.md) for the details.
 - Apps below 100% play in stereo, even if the original audio has more channels.
 - You may hear a short click when an app leaves or returns to 100%.
 - App volumes are not saved when you quit.
+
+## License
+
+Released under the [MIT License](LICENSE).
