@@ -37,11 +37,11 @@ struct ContentView: View {
 
     private var systemVolume: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Som")
+            Text("Sound")
                 .font(.headline)
 
             VolumeSlider(
-                label: "Volume do sistema",
+                label: "System volume",
                 value: viewModel.systemVolume,
                 onChange: viewModel.setSystemVolume
             )
@@ -51,7 +51,7 @@ struct ContentView: View {
 
     private var outputDevices: some View {
         VStack(alignment: .leading, spacing: 2) {
-            SectionTitle("Saída")
+            SectionTitle("Output")
 
             ForEach(viewModel.outputDevices) { device in
                 OutputDeviceRow(device: device, isSelected: device.id == viewModel.selectedOutputDeviceID) {
@@ -66,7 +66,7 @@ struct ContentView: View {
             SectionTitle("Apps")
 
             if viewModel.appSessions.isEmpty {
-                Text("Nenhum app está reproduzindo som")
+                Text("No apps are playing sound")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             } else if viewModel.appSessions.count > Self.maximumVisibleApps {
@@ -101,7 +101,7 @@ struct ContentView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if viewModel.needsAudioCapturePermission {
-                Link("Abrir Ajustes de Privacidade…", destination: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!)
+                Link("Open Privacy Settings…", destination: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!)
                     .font(.caption)
             }
         }
@@ -109,12 +109,12 @@ struct ContentView: View {
 
     private var footer: some View {
         HStack {
-            Button("Ajustes…", action: showSettings)
+            Button("Settings…", action: showSettings)
             .keyboardShortcut(",")
 
             Spacer()
 
-            Button("Encerrar") { NSApp.terminate(nil) }
+            Button("Quit") { NSApp.terminate(nil) }
                 .keyboardShortcut("q")
         }
         .buttonStyle(.borderless)
@@ -135,9 +135,9 @@ struct ContentView: View {
 // MARK: - Components
 
 private struct SectionTitle: View {
-    private let title: String
+    private let title: LocalizedStringKey
 
-    init(_ title: String) {
+    init(_ title: LocalizedStringKey) {
         self.title = title
     }
 
@@ -149,7 +149,7 @@ private struct SectionTitle: View {
 }
 
 private struct VolumeSlider: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: Float
     let onChange: (Float) -> Void
 
@@ -228,7 +228,7 @@ private struct AppVolumeRow: View {
 
                 Slider(value: Binding(get: { Double(session.volume) }, set: { onChange(Float($0)) }), in: 0...1)
                     .controlSize(.small)
-                    .accessibilityLabel("Volume de \(session.displayName)")
+                    .accessibilityLabel("\(session.displayName) volume")
             }
         }
         .frame(height: Self.height)

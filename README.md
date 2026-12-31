@@ -19,7 +19,7 @@ A per-app volume mixer for the macOS menu bar, built to look like the system's o
 - Apps at 100% are not touched, and every app returns to normal when you quit Mixer.
 - Follows light and dark mode.
 
-The interface is currently in Brazilian Portuguese.
+The interface is available in English, Brazilian Portuguese, and Spanish, and follows the language of your Mac.
 
 ## Requirements
 

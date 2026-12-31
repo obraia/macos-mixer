@@ -7,13 +7,13 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Abrir no login", isOn: Binding(get: { loginItem.isEnabled }, set: loginItem.setEnabled))
+                Toggle("Open at login", isOn: Binding(get: { loginItem.isEnabled }, set: loginItem.setEnabled))
 
                 if loginItem.needsApproval {
                     LabeledContent {
-                        Button("Abrir Ajustes do Sistema…", action: loginItem.openSystemSettings)
+                        Button("Open System Settings…", action: loginItem.openSystemSettings)
                     } label: {
-                        Text("Falta autorizar o Mixer em Itens de Início.")
+                        Text("Allow Mixer in Login Items.")
                             .foregroundStyle(.secondary)
                     }
                 } else if let error = loginItem.errorMessage {
@@ -22,12 +22,12 @@ struct SettingsView: View {
                 }
 
                 Toggle(isOn: $viewModel.rememberRecentlyActiveApps) {
-                    Text("Manter apps na lista")
-                    Text("Mostra apps que já tocaram som, mesmo em pausa, até serem encerrados.")
+                    Text("Keep apps in the list")
+                    Text("Shows apps that have played sound, even while paused, until you quit them.")
                 }
             }
 
-            Section("Mixer por app") {
+            Section("App volumes") {
                 Text(viewModel.mixerStatus)
                     .foregroundStyle(.secondary)
             }

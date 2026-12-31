@@ -1,0 +1,30 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSAudioCaptureUsageDescription" : {
+      "comment" : "Shown when macOS asks for permission to capture audio",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mixer captures the audio of your apps to adjust the volume of each one. Nothing is recorded."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mixer captura el audio de las apps para ajustar el volumen de cada una. No se graba nada."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Mixer captura o áudio dos aplicativos para ajustar o volume de cada um. Nada é gravado."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

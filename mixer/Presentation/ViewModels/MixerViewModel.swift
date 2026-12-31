@@ -121,7 +121,7 @@ final class MixerViewModel: ObservableObject {
         }
 
         guard let bundleIdentifier = session.bundleIdentifier else {
-            warningMessage = "Este app não informa um identificador."
+            warningMessage = String(localized: "This app does not provide an identifier.")
             return
         }
 
@@ -194,12 +194,12 @@ final class MixerViewModel: ObservableObject {
     private func applyMixerStatus(_ status: AppMixerStatus) {
         needsAudioCapturePermission = status.issue == .noAudioCaptured
         mixerStatus = status.activeTapCount == 0
-            ? "Nenhum app com volume reduzido. O áudio segue o caminho normal do sistema."
-            : "Apps com volume ajustado: \(status.activeTapCount)."
+            ? String(localized: "No app volumes are lowered. Audio takes the normal system path.")
+            : String(localized: "Apps with adjusted volume: \(status.activeTapCount).")
 
         switch status.issue {
         case .noAudioCaptured:
-            warningMessage = "O macOS não está entregando o áudio dos apps. Autorize o Mixer em Gravação de Tela e Áudio do Sistema."
+            warningMessage = String(localized: "macOS is not delivering app audio. Allow Mixer in Screen & System Audio Recording.")
         case .failed(let message):
             warningMessage = message
         case nil:
@@ -207,7 +207,7 @@ final class MixerViewModel: ObservableObject {
         }
     }
 
-    private static let fixedVolumeMessage = "A saída atual usa volume fixo. Ajuste o volume no próprio dispositivo."
+    private static let fixedVolumeMessage = String(localized: "The current output has a fixed volume. Adjust it on the device itself.")
 
     private func startAutoRefresh() {
         refreshTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
@@ -236,7 +236,7 @@ private final class PreviewAudioRepository: SystemAudioRepository {
 
     func fetchOutputDevices() throws -> [AudioDevice] {
         [
-            AudioDevice(id: 1, name: "Alto-falantes (Mac mini)", kind: .builtIn, isDefault: true),
+            AudioDevice(id: 1, name: "Mac mini Speakers", kind: .builtIn, isDefault: true),
             AudioDevice(id: 2, name: "Soundcore Life Q20+", kind: .bluetooth, isDefault: false),
             AudioDevice(id: 3, name: "PG-CFCFS49U", kind: .display, isDefault: false)
         ]

@@ -7,9 +7,9 @@ nonisolated enum AudioError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .propertyUnavailable:
-            return "Propriedade de áudio indisponível neste dispositivo."
+            return String(localized: "This audio property is not available on this device.")
         case .osStatus(let status):
-            return "Erro do Core Audio: \(status)."
+            return String(localized: "Core Audio error: \(status).")
         }
     }
 }
