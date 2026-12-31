@@ -9,9 +9,20 @@ import SwiftUI
 
 @main
 struct mixerApp: App {
+    // Lives with the app, not the panel, so volumes stay applied while the panel is closed.
+    @StateObject private var viewModel = MixerViewModel(
+        getStateUseCase: AppContainer.getSystemAudioStateUseCase,
+        updateStateUseCase: AppContainer.updateSystemAudioUseCase
+    )
+
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        MenuBarExtra("Mixer", systemImage: "slider.vertical.3") {
+            ContentView(viewModel: viewModel)
+        }
+        .menuBarExtraStyle(.window)
+
+        Settings {
+            SettingsView(viewModel: viewModel)
         }
     }
 }
