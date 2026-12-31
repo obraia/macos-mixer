@@ -6,9 +6,6 @@ final class ProcessTapAudioRepository: SystemAudioRepository {
     private let volumeStore: AppVolumeStore
     private let engine: ProcessTapEngine
 
-    /// The old HAL driver may still be installed. It cannot play audio reliably, so it is not offered.
-    private let retiredDriverDeviceUID = "obraia.mixer.virtual-device"
-
     init(volumeStore: AppVolumeStore = AppVolumeStore()) {
         self.volumeStore = volumeStore
         engine = ProcessTapEngine(gains: volumeStore.load())
@@ -42,6 +39,9 @@ final class ProcessTapAudioRepository: SystemAudioRepository {
 
     // MARK: - Output devices
 
+    /// Leaves out virtual devices, such as BlackHole or Microsoft Teams Audio: other apps use them
+    /// to route sound, and choosing one here usually leaves the Mac silent. The current output is always listed.
+    /// Also leaves out the private devices that `AppTap` creates for each adjusted app.
     func fetchOutputDevices() throws -> [AudioDevice] {
         let defaultDevice = try defaultOutputDevice()
 
@@ -49,14 +49,15 @@ final class ProcessTapAudioRepository: SystemAudioRepository {
             .compactMap { device -> AudioDevice? in
                 // Devices can disappear while we iterate.
                 guard let streams = try? device.readObjectIDs(kAudioDevicePropertyStreams, scope: kAudioObjectPropertyScopeOutput), !streams.isEmpty,
-                      let uid = try? device.readString(kAudioDevicePropertyDeviceUID),
+                      let uid = try? device.readString(kAudioDevicePropertyDeviceUID), !uid.hasPrefix(AppTap.aggregateUIDPrefix),
                       let name = try? device.readString(kAudioObjectPropertyName) else {
                     return nil
                 }
                 let isDefault = device == defaultDevice
                 let isHidden = (try? device.read(kAudioDevicePropertyIsHidden, initial: UInt32(0))) == 1
-                guard isDefault || (!isHidden && uid != retiredDriverDeviceUID) else { return nil }
-                return AudioDevice(id: device, name: name, kind: kind(of: device), isDefault: isDefault)
+                let kind = kind(of: device)
+                guard isDefault || (!isHidden && kind != .virtual) else { return nil }
+                return AudioDevice(id: device, name: name, kind: kind, isDefault: isDefault)
             }
             .sorted { lhs, rhs in
                 if lhs.isDefault != rhs.isDefault { return lhs.isDefault }

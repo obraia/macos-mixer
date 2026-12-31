@@ -8,6 +8,9 @@ import Synchronization
 /// arrive in the same IO callback on the same clock. If this process dies, Core Audio
 /// destroys the tap and the app goes back to playing normally.
 nonisolated final class AppTap {
+    /// Identifies the private devices created here. Other apps cannot see them, but this one can.
+    static let aggregateUIDPrefix = "obraia.mixer.tap."
+
     let deviceUID: String
     private(set) var processObjectIDs: [AudioObjectID]
     let renderer: GainRenderer
@@ -89,7 +92,7 @@ nonisolated final class AppTap {
         }
 
         composition[kAudioAggregateDeviceNameKey] = "Mixer – \(name)"
-        composition[kAudioAggregateDeviceUIDKey] = "obraia.mixer.tap.\(tapUUID.uuidString)"
+        composition[kAudioAggregateDeviceUIDKey] = aggregateUIDPrefix + tapUUID.uuidString
         composition[kAudioAggregateDeviceIsPrivateKey] = true
         composition[kAudioAggregateDeviceTapAutoStartKey] = true
         composition[kAudioAggregateDeviceTapListKey] = [[
