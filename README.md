@@ -24,11 +24,23 @@ The interface is available in English, Brazilian Portuguese, and Spanish, and fo
 ## Requirements
 
 - macOS 26.4 or later
-- Xcode 26.4 or later to build
+- A Mac with Apple silicon or an Intel processor
 
-## Getting started
+## Install
 
-There is no prebuilt download yet, so you need to build it from source.
+1. Download the `.dmg` file from the [latest release](https://github.com/obraia/macos-mixer/releases/latest).
+2. Open it and drag **Mixer** to **Applications**.
+3. Open Mixer. macOS blocks it the first time, because the app is not notarized by Apple. Close the warning.
+4. Go to **System Settings > Privacy & Security**, scroll down to the message about Mixer, and click **Open Anyway**.
+5. Look for the sliders icon in the menu bar. The app has no Dock icon or main window.
+
+The first time you lower an app's volume, macOS asks for permission to record system audio. Mixer needs it to process the sound and does not save any audio. You can change it later in **System Settings > Privacy & Security > Screen & System Audio Recording**.
+
+After an update, macOS may block Mixer or ask for the audio permission again.
+
+## Build from source
+
+You need Xcode 26.4 or later.
 
 ```bash
 git clone https://github.com/obraia/macos-mixer.git
@@ -38,9 +50,6 @@ open mixer.xcodeproj
 
 1. In Xcode, select the **mixer** target and choose your team under **Signing & Capabilities**.
 2. Press **⌘R** to run.
-3. Look for the sliders icon in the menu bar. The app has no Dock icon or main window.
-
-The first time you lower an app's volume, macOS asks for permission to record system audio. Mixer needs it to process the sound and does not save any audio. You can change it later in **System Settings > Privacy & Security > Screen & System Audio Recording**.
 
 ## How it works
 
