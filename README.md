@@ -66,6 +66,7 @@ See [docs/PROCESS_TAPS.md](docs/PROCESS_TAPS.md) for the details.
 | `mixer/Domain` | Models, use cases, and repository protocol |
 | `mixer/Presentation` | View model and settings window |
 | `mixer/ContentView.swift` | Menu bar panel |
+| `scripts/release.sh` | Builds the `.dmg` file for a release |
 
 ## Known limitations
 
