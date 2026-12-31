@@ -3,10 +3,16 @@ import CoreAudio
 import Foundation
 
 final class ProcessTapAudioRepository: SystemAudioRepository {
-    private let engine = ProcessTapEngine()
+    private let volumeStore: AppVolumeStore
+    private let engine: ProcessTapEngine
 
     /// The old HAL driver may still be installed. It cannot play audio reliably, so it is not offered.
     private let retiredDriverDeviceUID = "obraia.mixer.virtual-device"
+
+    init(volumeStore: AppVolumeStore = AppVolumeStore()) {
+        self.volumeStore = volumeStore
+        engine = ProcessTapEngine(gains: volumeStore.load())
+    }
 
     // MARK: - System volume
 
@@ -107,6 +113,7 @@ final class ProcessTapAudioRepository: SystemAudioRepository {
 
     func setAppVolume(bundleIdentifier: String, volume: Float) {
         engine.setGain(volume, for: bundleIdentifier)
+        volumeStore.save(volume, for: bundleIdentifier)
     }
 
     func fetchMixerStatus() -> AppMixerStatus {

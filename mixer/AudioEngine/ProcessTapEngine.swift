@@ -22,11 +22,14 @@ nonisolated final class ProcessTapEngine: @unchecked Sendable {
     private var isCaptureConfirmed = false // Only touched on `queue`.
 
     private let lock = NSLock()
-    private var gains: [String: Float] = [:]
+    private var gains: [String: Float]
     private var currentIssue: Issue?
     private var tapCount = 0
 
-    init() {
+    /// Saved gains take effect on the first `refresh()`.
+    init(gains: [String: Float] = [:]) {
+        self.gains = gains.filter { $0.value < 1 }.mapValues { max($0, 0) }
+
         let selectors = [
             kAudioHardwarePropertyProcessObjectList,
             kAudioHardwarePropertyDefaultOutputDevice,

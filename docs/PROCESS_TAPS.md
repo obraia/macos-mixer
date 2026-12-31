@@ -11,6 +11,8 @@ Mixer uses Core Audio's public process tap API (macOS 14.2+). There is no audio 
 
 The engine plays each app back on the device that app is using, which is not always the system default. It also follows helper processes as they come and go, which is how browsers and Electron apps play sound.
 
+`AppVolumeStore` saves each app's volume in the user defaults, by bundle identifier. The engine applies the saved volumes when Mixer opens, and apps at 100% are not stored.
+
 ## Project requirements
 
 - `NSAudioCaptureUsageDescription` must be in `Config/mixer-Info.plist`. Xcode ignores this key when it is set as an `INFOPLIST_KEY_*` build setting.

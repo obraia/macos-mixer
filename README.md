@@ -12,6 +12,7 @@ A per-app volume mixer for the macOS menu bar, built to look like the system's o
 ## Features
 
 - Set the volume of each app that is playing sound, from 0 to 100%.
+- Remember each app's volume the next time you open Mixer.
 - Change the system volume and the output device from the same panel.
 - No audio driver or virtual device to install.
 - Apps at 100% are not touched, and every app returns to normal when you quit Mixer.
@@ -60,7 +61,6 @@ See [docs/PROCESS_TAPS.md](docs/PROCESS_TAPS.md) for the details.
 
 - Apps below 100% play in stereo, even if the original audio has more channels.
 - You may hear a short click when an app leaves or returns to 100%.
-- App volumes are not saved when you quit.
 
 ## License
 
