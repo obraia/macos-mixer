@@ -199,7 +199,7 @@ final class MixerViewModel: ObservableObject {
 
         switch status.issue {
         case .noAudioCaptured:
-            warningMessage = "O macOS não está entregando o áudio dos apps. Autorize o mixer em Gravação de Tela e Áudio do Sistema."
+            warningMessage = "O macOS não está entregando o áudio dos apps. Autorize o Mixer em Gravação de Tela e Áudio do Sistema."
         case .failed(let message):
             warningMessage = message
         case nil:

@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>O mixer captura o áudio dos aplicativos para ajustar o volume de cada um. Nada é gravado.</string>
+	<string>O Mixer captura o áudio dos aplicativos para ajustar o volume de cada um. Nada é gravado.</string>
 </dict>
 </plist>

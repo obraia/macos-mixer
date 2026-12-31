@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		D4C714FB2F8C51F4009CABC5 /* mixer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = mixer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4C714FB2F8C51F4009CABC5 /* Mixer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mixer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -40,7 +40,7 @@
 		D4C714FC2F8C51F4009CABC5 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D4C714FB2F8C51F4009CABC5 /* mixer.app */,
+				D4C714FB2F8C51F4009CABC5 /* Mixer.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -67,7 +67,7 @@
 			packageProductDependencies = (
 			);
 			productName = mixer;
-			productReference = D4C714FB2F8C51F4009CABC5 /* mixer.app */;
+			productReference = D4C714FB2F8C51F4009CABC5 /* Mixer.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -265,7 +265,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = obraia.mixer;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Mixer;
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -298,7 +298,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = obraia.mixer;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Mixer;
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;

@@ -13,7 +13,7 @@ struct SettingsView: View {
                     LabeledContent {
                         Button("Abrir Ajustes do Sistema…", action: loginItem.openSystemSettings)
                     } label: {
-                        Text("Falta autorizar o mixer em Itens de Início.")
+                        Text("Falta autorizar o Mixer em Itens de Início.")
                             .foregroundStyle(.secondary)
                     }
                 } else if let error = loginItem.errorMessage {

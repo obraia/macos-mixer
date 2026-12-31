@@ -16,8 +16,10 @@ struct mixerApp: App {
     )
 
     var body: some Scene {
-        MenuBarExtra("Mixer", systemImage: "slider.vertical.3") {
+        MenuBarExtra {
             ContentView(viewModel: viewModel)
+        } label: {
+            Image(nsImage: MenuBarIcon.image)
         }
         .menuBarExtraStyle(.window)
 
